@@ -54,7 +54,10 @@ errors = df.groupby("player_name").agg(
     assists_error=("assists_error", "mean")
 ).reset_index()
 
-results = latest.merge(errors, on="player_name")
+results = latest.drop(
+    columns=["points_error", "rebounds_error", "assists_error"],
+    errors="ignore"
+).merge(errors, on="player_name")
 
 st.metric("Players in dataset", df["player_name"].nunique())
 
